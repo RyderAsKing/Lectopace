@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lectopace</string>
+    <string name="title_activity_main">Lectopace</string>
+    <string name="package_name">app.lectopace.reader</string>
+    <string name="custom_url_scheme">app.lectopace.reader</string>
+</resources>
