@@ -13,7 +13,7 @@ How does your phone know where it is? Why do chatbots make things up? Each read 
 
 ## Read with a guide
 
-<img src="docs/reading.gif" align="right" width="300" alt="A highlight moving through a paragraph, a few words at a time">
+<img src="docs/reading.gif" align="right" width="300" hspace="16" alt="A highlight moving through a paragraph, a few words at a time">
 
 A soft highlight moves through the page a few words at a time. The whole paragraph stays in view, so you always have the context.
 
@@ -25,10 +25,26 @@ Nothing else is on screen while you read: no timers, no scores.
 
 ## Then make it stick
 
-| Say it yourself | Use the idea | See it add up | Read anything |
-| :---: | :---: | :---: | :---: |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/explain-dark.png"><img src="docs/explain-light.png" alt="Explaining an idea in your own words" width="190"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/apply-dark.png"><img src="docs/apply-light.png" alt="A question that applies the idea to a new situation" width="190"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.png"><img src="docs/progress-light.png" alt="Reading pace, days in a row and ideas understood" width="190"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/library-dark.png"><img src="docs/library-light.png" alt="Idea series, PDF import and included books" width="190"></picture> |
-| Explain it in a sentence, then compare. | Answer a question the text didn't. | Pace, streak and ideas understood. | Import a PDF or pick a classic. |
+<table>
+  <tr>
+    <th width="25%">Say it yourself</th>
+    <th width="25%">Use the idea</th>
+    <th width="25%">See it add up</th>
+    <th width="25%">Read anything</th>
+  </tr>
+  <tr>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/explain-dark.png"><img src="docs/explain-light.png" alt="Explaining an idea in your own words" width="100%"></picture></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/apply-dark.png"><img src="docs/apply-light.png" alt="A question that applies the idea to a new situation" width="100%"></picture></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.png"><img src="docs/progress-light.png" alt="Reading pace, days in a row and ideas understood" width="100%"></picture></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/library-dark.png"><img src="docs/library-light.png" alt="Idea series, PDF import and included books" width="100%"></picture></td>
+  </tr>
+  <tr>
+    <td align="center">Explain it in a sentence, then compare.</td>
+    <td align="center">Answer a question the text didn't.</td>
+    <td align="center">Pace, streak and ideas understood.</td>
+    <td align="center">Import a PDF or pick a classic.</td>
+  </tr>
+</table>
 
 - **14 ideas in two series:** *Inside your phone* and *Inside a chatbot*.
 - **Quick reviews:** an idea comes back three days later, and again if you miss it.
