@@ -49,6 +49,15 @@ The same passage in the real app, at real speed. The app finds your speed first,
 - **Quick reviews:** a tech read comes back three days later, to see if it stuck.
 - **A daily reminder** on phones, if you want one.
 
+## What the research says
+
+Lectopace is built around what reading studies found, including the parts that speed reading adverts leave out.
+
+- **The voice in your head helps.** Most people hear words as they read, which is called subvocalization. [When people had to block it](https://doi.org/10.1016/S0022-5371(80)90628-3), they understood less, so the app doesn't ask you to.
+- **Most adults read at 175 to 300 words a minute** for non-fiction, [across 190 studies](https://doi.org/10.1016/j.jml.2019.104047). Long words slow everyone down, so harder texts get their own pace.
+- **Tripling your speed isn't realistic.** [A large review](https://doi.org/10.1177/1529100615623267) found that going much faster costs understanding. The app suggests a goal about a third above your own speed, and you can choose another.
+- **Smaller gains look possible.** [A study of 30 students](https://doi.org/10.1111/1467-9817.12417) found faster reading after app training, though less than that app promised. It didn't show how long the gains last.
+
 ## Yours alone
 
 There is no account, no server and no tracking. Your reading, PDFs and progress stay on your device, and you can save a backup file whenever you like.
