@@ -1,22 +1,29 @@
 import { isDone } from '../core/ideas';
-import { counts, dayOf, streak, totals } from '../core/training';
+import { counts, dayOf, goalShare, streak, totals } from '../core/training';
 import { go, useApp } from './app';
 import { Page } from './parts';
 
 const date = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(iso).toLocaleDateString(undefined, o);
 
 export function Progress() {
-  const { sessions, known } = useApp();
+  const { sessions, known, settings } = useApp();
+  const { pace, goal, from } = settings;
   const laps = sessions.filter((s) => s.mode !== 'free' && counts(s));
   const bars = laps.slice(-7), t = totals(sessions), days = streak(sessions, dayOf(new Date()));
   const top = Math.max(1, ...bars.map((s) => s.pace)) * 1.08;
   const nat = t.natural, last = nat.at(-1);
   const read = sessions.filter((s) => s.mode !== 'natural').reverse().slice(0, 20);
   if (!sessions.length) return (
-    <Page title="Progress"><p>Your pace, streak and history will grow here after your first idea.</p><button type="button" className="go" onClick={() => go('home')}>Pick an idea</button></Page>
+    <Page title="Progress"><p>Your pace, streak and history will grow here after your first read.</p><button type="button" className="go" onClick={() => go('home')}>Start reading</button></Page>
   );
   return (
     <Page title="Progress">
+      <section>
+        <h2>{!goal ? `${pace} words a minute` : pace >= goal ? `You reached ${goal}` : `${pace}, on the way to ${goal}`}</h2>
+        {goal && <div className="track" role="img" aria-label={`${Math.round(goalShare(settings) * 100)}% of the way`}><i style={{ width: `${Math.max(4, goalShare(settings) * 100)}%` }} /></div>}
+        {goal && pace < goal && <p>{goal - pace} words a minute to go. You started at {from}.</p>}
+        <button type="button" className="quiet left" onClick={() => go('goal')}>{!goal ? 'Set a speed goal' : pace >= goal ? 'Set a new goal' : 'Change my goal'}</button>
+      </section>
       {bars.length > 0 && <figure>
         <figcaption>Training pace in your last {bars.length === 1 ? 'session' : `${bars.length} sessions`}, in words per minute</figcaption>
         <div className="bars">{bars.map((s) => (

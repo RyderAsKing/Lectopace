@@ -23,7 +23,12 @@ export function Settings() {
   const attempt = async (f: () => Promise<string>) => { try { setSaid(await f()); } catch (e) { setSaid(e instanceof Error ? e.message : 'That didn’t work.'); } };
   return (
     <Page title="Settings">
-      <fieldset><legend>Training pace</legend><PaceStepper /></fieldset>
+      <fieldset>
+        <legend>Training pace</legend>
+        <PaceStepper />
+        <button type="button" className="quiet" onClick={() => go('goal')}>{s.goal ? `Change my goal of ${s.goal}` : 'Set a speed goal'}</button>
+        <button type="button" className="quiet" onClick={() => go('speed')}>Check my natural speed</button>
+      </fieldset>
       <Pick<S['minutes']> name="Book sessions" value={s.minutes} options={[[5, '5 minutes'], [10, '10 minutes']]} onPick={(minutes) => set({ minutes })} />
       <fieldset><legend>Highlight</legend><Stepper value={s.size} unit={s.size === 1 ? 'word at a time' : 'words at a time'} less="Fewer words" more="More words" onLess={() => set({ size: Math.max(1, s.size - 1) })} onMore={() => set({ size: Math.min(6, s.size + 1) })} /></fieldset>
       {canRemind && <fieldset>
@@ -51,7 +56,6 @@ export function Settings() {
         <button type="button" className="quiet warn" onClick={() => { if (!sure) return setSure(true); void attempt(async () => { await app.store.clear(); await app.reload(); setSure(false); return 'Everything was erased.'; }); }}>{sure ? 'Tap again to erase everything for good' : 'Erase everything'}</button>
         <p className="note" role="status">{said}</p>
       </section>
-      <button type="button" className="quiet" onClick={() => go('speed')}>Check my natural speed</button>
     </Page>
   );
 }

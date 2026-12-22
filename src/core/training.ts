@@ -24,11 +24,22 @@ export interface Settings {
   ready: boolean; // starting speed has been set
   series: 'phone' | 'chatbot' | null; // the ideas being read, null until one is picked
   remind: string | null; // daily reminder, HH:MM
+  goal: number | null; // the pace being trained towards
+  from: number; // the pace when the goal was set
 }
-export const DEFAULTS: Settings = { pace: 220, minutes: 5, size: 4, type: 1, theme: 'auto', bookId: 'alice', ready: false, series: null, remind: null };
+export const DEFAULTS: Settings = { pace: 220, minutes: 5, size: 4, type: 1, theme: 'auto', bookId: 'alice', ready: false, series: null, remind: null, goal: null, from: 220 };
 export const MIN_PACE = 100;
 export const MAX_PACE = 700;
 export const clampPace = (n: number) => Math.min(MAX_PACE, Math.max(MIN_PACE, Math.round(n / 5) * 5));
+
+export const STEP = 10; // how much one understood session adds
+const round25 = (n: number) => Math.round(n / 25) * 25;
+/** A goal is always above the current pace, unless that is already the fastest there is. */
+export const clampGoal = (n: number, pace: number) => Math.min(MAX_PACE, Math.max(Math.floor(pace / 25) * 25 + 25, round25(n)));
+export const suggestGoal = (pace: number) => clampGoal(pace < 450 ? 500 : pace + 100, pace);
+/** How far along the way to the goal, from 0 to 1. */
+export const goalShare = (s: Settings) => (!s.goal ? 0 : s.pace >= s.goal ? 1 : Math.max(0, (s.pace - s.from) / (s.goal - s.from)));
+export const toGoal = (pace: number, goal: number | null) => (!goal ? '' : pace >= goal ? ` That’s your goal of ${goal} reached.` : ` Your goal is ${goal}.`);
 
 export const LAPS = [
   { name: 'Warm up', hint: 'Read along at an easy pace. Tap anywhere to pause.', share: 0.25, factor: 0.9 },
@@ -42,10 +53,10 @@ export const wpm = (words: number, ms: number) => (ms > 0 ? Math.round(words / (
 
 /** Speed only rises when the reading was understood. Two misses in a row ease it off. */
 export function nextPace(pace: number, understood: Understood, earlier: Session[]): number {
-  if (understood === 'yes') return clampPace(pace + 10);
+  if (understood === 'yes') return clampPace(pace + STEP);
   if (understood === 'no') {
     const last = earlier.filter((s) => (s.mode === 'laps' || s.mode === 'idea') && s.understood).sort((a, b) => a.at.localeCompare(b.at)).at(-1);
-    if (last?.understood === 'no') return clampPace(pace - 10);
+    if (last?.understood === 'no') return clampPace(pace - STEP);
   }
   return pace;
 }

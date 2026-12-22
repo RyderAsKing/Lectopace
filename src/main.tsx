@@ -7,6 +7,7 @@ import { matchBars } from './lib/device';
 import { onReminderTap, planReminders } from './lib/remind';
 import { openStore } from './store';
 import { Provider, go, readAll, useApp, useRoute, type Route } from './ui/app';
+import { Goal } from './ui/Goal';
 import { Home } from './ui/Home';
 import { Idea, useToday } from './ui/Idea';
 import { Laps } from './ui/Laps';
@@ -16,7 +17,7 @@ import { Reader } from './ui/Reader';
 import { Settings } from './ui/Settings';
 import { Speed } from './ui/Speed';
 
-const SCREENS: Record<Route, ComponentType<{ param: string }>> = { home: Home, idea: Idea, laps: Laps, read: Reader, library: Library, progress: Progress, settings: Settings, speed: Speed };
+const SCREENS: Record<Route, ComponentType<{ param: string }>> = { home: Home, idea: Idea, laps: Laps, read: Reader, library: Library, progress: Progress, settings: Settings, speed: Speed, goal: Goal };
 
 function Shell() {
   const { settings, known, error } = useApp();

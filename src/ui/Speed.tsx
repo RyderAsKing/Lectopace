@@ -50,7 +50,8 @@ export function Speed() {
       <p className="unit">words per minute, naturally</p>
       <h2>{right ? 'And you took it in' : 'A little quick to take it all in'}</h2>
       <p>Your reads run at {app.settings.pace}. That goes up as you show you’ve understood them.</p>
-      <button type="button" className="go" onClick={goHome}>Back home</button>
+      {app.settings.goal ? <button type="button" className="go" onClick={goHome}>Back home</button>
+        : <button type="button" className="go" onClick={() => location.replace('#goal')}>Set my goal</button>}
     </div></div>
   );
 }

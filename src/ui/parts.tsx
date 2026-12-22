@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { clampPace } from '../core/training';
+import { clampGoal, clampPace } from '../core/training';
 import type { Ask } from '../ideas';
 import { useApp, goHome } from './app';
 
@@ -16,6 +16,10 @@ export function PaceStepper() {
   const { settings, set } = useApp();
   return <Stepper value={settings.pace} unit="words per minute" less="Slower" more="Faster" onLess={() => set({ pace: clampPace(settings.pace - 10) })} onMore={() => set({ pace: clampPace(settings.pace + 10) })} />;
 }
+
+export const GoalStepper = ({ goal, pace, onGoal }: { goal: number; pace: number; onGoal: (goal: number) => void }) => (
+  <Stepper value={goal} unit="words per minute" less="Lower goal" more="Higher goal" onLess={() => onGoal(clampGoal(goal - 25, pace))} onMore={() => onGoal(clampGoal(goal + 25, pace))} />
+);
 
 export const Page = ({ title, children }: { title: string; children: ReactNode }) => (
   <main className="page">
@@ -58,11 +62,12 @@ export function Choices({ ask, options, onPick }: { ask: string; options: string
   );
 }
 
-export const Scene = () => (
+/** The sun climbs as the goal gets closer. */
+export const Scene = ({ share = 0.35 }: { share?: number }) => (
   <svg className="scene" viewBox="0 0 390 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: 'var(--sky1)' }} /><stop offset="1" style={{ stopColor: 'var(--sky2)' }} /></linearGradient></defs>
     <rect width="390" height="440" fill="url(#sky)" />
-    <circle className="sun" cx="262" cy="176" r="62" fill="var(--sun)" />
+    <g className="height" style={{ transform: `translateY(${Math.round(30 - share * 90)}px)` }}><circle className="sun" cx="262" cy="176" r="62" fill="var(--sun)" /></g>
     <path d="M0 226C70 178 128 184 196 214S330 236 390 192V440H0z" fill="var(--hill1)" />
     <path d="M0 268C96 226 176 236 250 256S350 268 390 250V440H0z" fill="var(--hill2)" />
     <path d="M-70 440C-30 352 120 330 196 304C246 287 252 268 236 254L254 257C292 274 300 300 268 326C226 360 268 392 330 440z" fill="var(--road)" />

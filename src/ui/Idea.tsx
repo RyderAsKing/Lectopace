@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { begun, doneToday, finished, isDone, nextIdea, reviewFor, reviewed, type Known } from '../core/ideas';
 import { parse } from '../core/text';
-import { clampPace, dayOf, nextPace, wpm, type Session } from '../core/training';
+import { clampPace, dayOf, nextPace, toGoal, wpm, type Session } from '../core/training';
 import { ideaById, seriesOf, type Idea as IdeaText } from '../ideas';
 import { newId, smooth, useHidden } from '../lib/device';
 import { allowReminders, canRemind } from '../lib/remind';
@@ -169,7 +169,7 @@ function End({ idea, pace }: { idea: IdeaText; pace: { from: number; to: number 
       <p className="lead">{follows ? 'Next time' : 'You finished the series'}</p>
       <h1 className="hook">{idea.hook.replace(/ (\S+)$/, '\u00a0$1')}</h1>
       {!follows && next && <p>Next up: {next.title}</p>}
-      {pace.to !== pace.from && <p>{pace.to > pace.from ? `You understood it, so your pace goes from ${pace.from} to ${pace.to}.` : `Your pace eases from ${pace.from} to ${pace.to}, so the meaning can catch up.`}</p>}
+      {pace.to !== pace.from && <p>{pace.to > pace.from ? `You understood it, so your pace goes from ${pace.from} to ${pace.to}.${toGoal(pace.to, app.settings.goal)}` : `Your pace eases from ${pace.from} to ${pace.to}, so the meaning can catch up.`}</p>}
       <button type="button" className="go" onClick={goHome}>Done for today</button>
       {offer && <button type="button" className="quiet" onClick={async () => {
         if (await allowReminders().catch(() => false)) { app.set({ remind: now }); setSaid(`You’ll get a reminder each day at ${now}. Change it in Settings.`); }

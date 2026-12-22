@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { questionFor, type Question } from '../books';
 import { slice, type Doc } from '../core/text';
-import { LAPS, dayOf, lapMs, lapPace, nextPace, streak, wpm, type Session, type Understood } from '../core/training';
+import { LAPS, dayOf, lapMs, lapPace, nextPace, streak, toGoal, wpm, type Session, type Understood } from '../core/training';
 import { newId, smooth } from '../lib/device';
 import { goHome, useApp, useBook, useDoc } from './app';
 import type { Phrase } from './Paced';
@@ -116,7 +116,7 @@ function Run({ doc, book }: { doc: Doc; book: ReturnType<typeof useBook> }) {
       <div className="huge">{next}</div>
       <p className="unit">words per minute next time</p>
       <h2>{s.understood === 'yes' ? 'You followed it' : s.understood === 'no' ? 'That one slipped past' : 'Good, steady reading'}</h2>
-      <p>{next > before ? `Up from ${before}, because you kept hold of the meaning.` : next < before ? `Down from ${before}, so the meaning can catch up.` : 'Your pace stays the same until it feels clear.'}</p>
+      <p>{next > before ? `Up from ${before}, because you kept hold of the meaning.${toGoal(next, settings.goal)}` : next < before ? `Down from ${before}, so the meaning can catch up.` : 'Your pace stays the same until it feels clear.'}</p>
       <p>You read {s.words.toLocaleString()} words at {wpm(s.words, s.ms)} a minute{days > 1 ? `, ${days} days in a row.` : '.'}</p>
       <button type="button" className="go" onClick={goHome}>Done for today</button>
       <button type="button" className="quiet" onClick={() => { location.replace('#progress'); }}>See my progress</button>

@@ -1,4 +1,4 @@
-import { DEFAULTS, clampPace, type Session, type Settings } from '../core/training';
+import { DEFAULTS, MAX_PACE, MIN_PACE, clampPace, type Session, type Settings } from '../core/training';
 import { further, type Known, type KnownMap } from '../core/ideas';
 import type { KV } from './kv';
 
@@ -36,6 +36,8 @@ export function cleanSettings(v: unknown): Settings {
     ready: s.ready === true,
     series: s.series === 'phone' || s.series === 'chatbot' ? s.series : null,
     remind: str(s.remind) && /^([01]\d|2[0-3]):[0-5]\d$/.test(s.remind) ? s.remind : null,
+    goal: num(s.goal) && (s.goal as number) >= MIN_PACE ? Math.min(MAX_PACE, s.goal as number) : null,
+    from: num(s.from) ? clampPace(s.from as number) : DEFAULTS.from,
   };
 }
 

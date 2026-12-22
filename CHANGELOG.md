@@ -4,6 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org): the first number chan
 
 ## Unreleased
 
+- Lectopace now starts with your reading speed. Read one short page to find it, or skip and start at 220 words a minute.
+- Set a speed goal, such as 500 words a minute. The home screen and Progress show how close you are, and the sun rises as you get nearer.
+- The tech reads are now what you train on, so you can pick one or go straight to a book or PDF.
+- Your reads, pace and backups from 1.1 carry over. You can add a goal from the home screen.
 - Lectopace is now open source under the MIT licence.
 - A clearer description in browsers and when installed from the web.
 

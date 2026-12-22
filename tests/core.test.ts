@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import { chunk, chapters, find, pace, pageEnd, parse, sentenceStart, slice } from '../src/core/text';
-import { DEFAULTS, addDays, clampPace, lapMs, nextPace, streak, totals, type Session } from '../src/core/training';
+import { DEFAULTS, addDays, clampGoal, clampPace, goalShare, lapMs, nextPace, streak, suggestGoal, toGoal, totals, type Session } from '../src/core/training';
 import { toParagraphs, type Line } from '../src/core/pdf-text';
 import { INCLUDED, PASSAGES, QUESTIONS, questionFor } from '../src/books';
 
@@ -114,4 +114,12 @@ it('pages end at a sentence, or at least at a pause', () => {
     while (at < d.total) { at = pageEnd(d, at, Math.min(d.total, at + 100)); pages++; if (!ends.has(at) && !/[.!?,;:—]["”’)]*$/.test(words[at - 1])) abrupt++; }
     expect(abrupt / pages).toBeLessThan(0.03);
   }
+});
+
+describe('speed goal', () => {
+  const at = (pace: number, goal: number | null, from = 200) => goalShare({ ...DEFAULTS, pace, goal, from });
+  it('suggests 500, or a step further for fast readers', () => { expect(suggestGoal(220)).toBe(500); expect(suggestGoal(480)).toBe(575); expect(suggestGoal(700)).toBe(700); });
+  it('stays above the current pace and within reach', () => { expect(clampGoal(100, 260)).toBe(275); expect(clampGoal(250, 250)).toBe(275); expect(clampGoal(999, 260)).toBe(700); expect(clampGoal(500, 695)).toBe(700); });
+  it('measures the way from where it began', () => { expect(at(350, 500)).toBe(0.5); expect(at(180, 500)).toBe(0); expect(at(510, 500)).toBe(1); expect(at(300, null)).toBe(0); expect(at(700, 700, 700)).toBe(1); });
+  it('says when it is reached', () => { expect(toGoal(490, 500)).toContain('Your goal is 500'); expect(toGoal(500, 500)).toContain('reached'); expect(toGoal(300, null)).toBe(''); });
 });
