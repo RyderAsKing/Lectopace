@@ -1,0 +1,81 @@
+export type Understood = 'yes' | 'partly' | 'no' | null;
+export interface Session {
+  id: string;
+  at: string; // ISO time
+  day: string; // local date, YYYY-MM-DD
+  mode: 'idea' | 'laps' | 'free' | 'natural'; // laps = a timed book session, natural = unpaced speed check
+  bookId: string;
+  title: string;
+  words: number;
+  ms: number;
+  pace: number; // the pace being trained, or the measured speed
+  top: number; // fastest pace in the session
+  check: 'question' | 'recall' | 'none';
+  understood: Understood;
+  questionId?: string;
+}
+export interface Settings {
+  pace: number;
+  minutes: 5 | 10;
+  size: number; // words highlighted together
+  type: number; // text size step, 0-3
+  theme: 'auto' | 'light' | 'dark';
+  bookId: string;
+  ready: boolean; // starting speed has been set
+  series: 'phone' | 'chatbot' | null; // the ideas being read, null until one is picked
+  remind: string | null; // daily reminder, HH:MM
+}
+export const DEFAULTS: Settings = { pace: 220, minutes: 5, size: 4, type: 1, theme: 'auto', bookId: 'alice', ready: false, series: null, remind: null };
+export const MIN_PACE = 100;
+export const MAX_PACE = 700;
+export const clampPace = (n: number) => Math.min(MAX_PACE, Math.max(MIN_PACE, Math.round(n / 5) * 5));
+
+export const LAPS = [
+  { name: 'Warm up', hint: 'Read along at an easy pace. Tap anywhere to pause.', share: 0.25, factor: 0.9 },
+  { name: 'Sprint', hint: 'A little faster now. Let the words come to you.', share: 0.35, factor: 1.3 },
+  { name: 'Steady', hint: 'Back to a comfortable pace. Take it all in.', share: 0.4, factor: 1 },
+] as const;
+export const lapMs = (minutes: number, lap: number) => minutes * 60000 * LAPS[lap].share;
+export const lapPace = (pace: number, lap: number) => Math.min(MAX_PACE, Math.round(pace * LAPS[lap].factor));
+
+export const wpm = (words: number, ms: number) => (ms > 0 ? Math.round(words / (ms / 60000)) : 0);
+
+/** Speed only rises when the reading was understood. Two misses in a row ease it off. */
+export function nextPace(pace: number, understood: Understood, earlier: Session[]): number {
+  if (understood === 'yes') return clampPace(pace + 10);
+  if (understood === 'no') {
+    const last = earlier.filter((s) => (s.mode === 'laps' || s.mode === 'idea') && s.understood).sort((a, b) => a.at.localeCompare(b.at)).at(-1);
+    if (last?.understood === 'no') return clampPace(pace - 10);
+  }
+  return pace;
+}
+
+export const dayOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const addDays = (day: string, n: number) => {
+  const [y, m, d] = day.split('-').map(Number);
+  return dayOf(new Date(y, m - 1, d + n, 12));
+};
+
+/** A real training session: at least a minute, or a whole idea however fast it was read. */
+export const counts = (s: Session) => s.mode !== 'natural' && (s.ms >= 60000 || (s.mode === 'idea' && s.check === 'question'));
+
+/** Days in a row with reading, ending today, or yesterday if today is still open. */
+export function streak(sessions: Session[], today: string): number {
+  const days = new Set(sessions.filter(counts).map((s) => s.day));
+  let day = days.has(today) ? today : addDays(today, -1);
+  let n = 0;
+  while (days.has(day)) { n++; day = addDays(day, -1); }
+  return n;
+}
+
+export function totals(sessions: Session[]) {
+  const read = sessions.filter((s) => s.mode !== 'natural');
+  const asked = sessions.filter((s) => s.check === 'question');
+  return {
+    minutes: Math.round(read.reduce((n, s) => n + s.ms, 0) / 60000),
+    words: read.reduce((n, s) => n + s.words, 0),
+    asked: asked.length,
+    right: asked.filter((s) => s.understood === 'yes').length,
+    natural: sessions.filter((s) => s.mode === 'natural').sort((a, b) => a.at.localeCompare(b.at)),
+  };
+}
