@@ -4,6 +4,8 @@ Versions follow [Semantic Versioning](https://semver.org): the first number chan
 
 ## Unreleased
 
+## 1.3.0 - 2026-12-22
+
 - A short introduction to the voice in your head: what subvocalization is, what really slows reading down, and how training helps. You can open it again from Settings.
 - Suggested goals are now about a third above your own speed, instead of 500 for most people. Goals you have already set stay as they are.
 - Mark a book or PDF as harder and it gets its own, slower pace. PDFs with a lot of long words are marked for you, and you can change it.
