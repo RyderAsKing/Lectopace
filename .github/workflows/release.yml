@@ -1,0 +1,65 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Check the tag
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm run check-version -- "$GITHUB_REF_NAME"
+
+  build:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+    with:
+      sign: true
+    secrets: inherit
+
+  publish:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          path: built
+      # Running this workflow again for the same tag replaces the files instead of failing.
+      - name: Publish the release
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          node scripts/version.mjs --notes > notes.md
+          mkdir files
+          (cd built/web && zip -qr "$GITHUB_WORKSPACE/files/lectopace-$version-web.zip" .)
+          if [ -f built/android/app-release.apk ]; then
+            cp built/android/app-release.apk "files/lectopace-$version.apk"
+          else
+            echo "::notice::No signing key is stored in this repository, so this release has no Android app."
+          fi
+          (cd files && sha256sum * > SHA256SUMS.txt)
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" files/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" files/* --verify-tag --title "Lectopace $version" --notes-file notes.md
+          fi
