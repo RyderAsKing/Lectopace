@@ -1,56 +1,53 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png"><img src="docs/hero-light.png" alt="Lectopace: one tech idea a day, at a pace that grows with you"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.webp"><img src="docs/hero-light.webp" alt="Lectopace. Train your eyes to read faster. Work up to 500 words a minute, and keep what you read."></picture>
 
 <p align="center">
   <a href="https://github.com/RyderAsKing/lectopace/releases/latest"><img src="https://img.shields.io/github/v/release/RyderAsKing/lectopace?label=release&color=c23f22" alt="Latest release"></a>
   <a href="https://github.com/RyderAsKing/lectopace/actions/workflows/ci.yml"><img src="https://github.com/RyderAsKing/lectopace/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/RyderAsKing/lectopace?color=c23f22" alt="MIT licence"></a>
 </p>
 
 <h3 align="center"><a href="https://github.com/RyderAsKing/lectopace/releases/latest">Download for Android</a></h3>
 
-Lectopace teaches you how everyday technology works, about four minutes at a time, and trains you to read faster without losing the meaning.
+Lectopace is a speed reading trainer that fits into a few minutes a day. A moving highlight leads your eyes through the page, a little faster as you improve, and short questions check that you still understand it.
 
-How does your phone know where it is? Why do chatbots make things up? Each read answers one question and ends on the next.
+## See the difference
 
-## Read with a guide
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/pace-dark.webp"><img src="docs/pace-light.webp" alt="The same passage read at 200, 350 and 500 words a minute, side by side"></picture>
 
-<img src="docs/reading.gif" align="right" width="300" hspace="16" alt="A highlight moving through a paragraph, a few words at a time">
+The same passage in the real app, at real speed. Start where you're comfortable and work up from there.
 
-A soft highlight moves through the page a few words at a time. The whole paragraph stays in view, so you always have the context.
+- **Your eyes stay on track.** The highlight moves in short phrases, with the whole paragraph still in view.
+- **Your pace is earned.** It goes up when you understand what you read and eases off when you don't.
+- **Nothing gets in the way.** While you read, there are no timers or scores on screen.
 
-Nothing else is on screen while you read: no timers, no scores.
-
-**The pace follows your understanding.** It rises when you get the idea and eases off when you don't.
-
-<br clear="right">
-
-## Then make it stick
+## Fast only counts if it sticks
 
 <table>
   <tr>
     <th width="25%">Say it yourself</th>
-    <th width="25%">Use the idea</th>
-    <th width="25%">See it add up</th>
+    <th width="25%">Put it to use</th>
+    <th width="25%">Watch it climb</th>
     <th width="25%">Read anything</th>
   </tr>
   <tr>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/explain-dark.png"><img src="docs/explain-light.png" alt="Explaining an idea in your own words" width="100%"></picture></td>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/apply-dark.png"><img src="docs/apply-light.png" alt="A question that applies the idea to a new situation" width="100%"></picture></td>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.png"><img src="docs/progress-light.png" alt="Reading pace, days in a row and ideas understood" width="100%"></picture></td>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/library-dark.png"><img src="docs/library-light.png" alt="Idea series, PDF import and included books" width="100%"></picture></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/explain-dark.webp"><img src="docs/explain-light.webp" alt="Typing an explanation, then comparing it with a good answer" width="100%"></picture></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/apply-dark.webp"><img src="docs/apply-light.webp" alt="Choosing an answer and seeing why it is right" width="100%"></picture></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.webp"><img src="docs/progress-light.webp" alt="Pace bars rising from 220 to 260 words a minute" width="100%"></picture></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/library-dark.webp"><img src="docs/library-light.webp" alt="Scrolling through reads, PDF import and books" width="100%"></picture></td>
   </tr>
   <tr>
-    <td align="center">Explain it in a sentence, then compare.</td>
-    <td align="center">Answer a question the text didn't.</td>
-    <td align="center">Pace, streak and ideas understood.</td>
-    <td align="center">Import a PDF or pick a classic.</td>
+    <td align="center">Put it in your own words, then compare.</td>
+    <td align="center">One question the text never answered.</td>
+    <td align="center">Your pace, streak and answers.</td>
+    <td align="center">Your PDFs, tech reads or a classic.</td>
   </tr>
 </table>
 
-- **14 ideas in two series:** *Inside your phone* and *Inside a chatbot*.
-- **Quick reviews:** an idea comes back three days later, and again if you miss it.
-- **A daily reminder** on phones, at a time you choose. It's off until you turn it on.
-- **Four classics included:** *Alice in Wonderland*, *The Time Machine*, *Jekyll and Hyde* and *Sherlock Holmes*.
-- **Light and dark**, with adjustable text size.
+- **Something worth reading:** 14 short reads on how your phone and chatbots work, plus *Alice in Wonderland*, *The Time Machine*, *Jekyll and Hyde* and *Sherlock Holmes*.
+- **Bring your own:** import a PDF and train on what you already need to read.
+- **Your real speed:** a separate check without the highlight shows how fast you read on your own.
+- **Quick reviews:** a tech read comes back three days later, to see if it stuck.
+- **A daily reminder** on phones, if you want one.
 
 ## Yours alone
 
@@ -77,4 +74,8 @@ npm run dev
 
 Made with React, TypeScript and Capacitor. The [development guide](docs/development.md) covers the phone apps, the code and how releases work, and the [changelog](CHANGELOG.md) lists what's new.
 
-<sub>Screenshots show sample progress. The books are in the public domain, prepared from Project Gutenberg texts.</sub>
+## Licence
+
+[MIT](LICENSE). The included books are in the public domain, prepared from Project Gutenberg texts.
+
+<sub>500 words a minute is a goal to train towards, not a promised result. Previews show sample progress.</sub>
