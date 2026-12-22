@@ -3,7 +3,8 @@ import { INCLUDED } from '../books';
 import { isDone, nextIdea } from '../core/ideas';
 import { SERIES, type Series } from '../ideas';
 import { go, useApp, useBook } from './app';
-import { Icon, Page } from './parts';
+import { isHard, looksHard, paceFor } from '../core/training';
+import { Icon, Page, Pick } from './parts';
 
 const ART: Record<string, { bg: string; ink: string; art: ReactNode }> = {
   alice: { bg: '#1f63bd', ink: '#fff', art: <><ellipse cx="66" cy="122" rx="11" ry="40" fill="#fff" /><ellipse cx="96" cy="122" rx="11" ry="40" fill="#fff" /><ellipse cx="66" cy="126" rx="5" ry="28" fill="#ffb3c7" /><ellipse cx="96" cy="126" rx="5" ry="28" fill="#ffb3c7" /><circle cx="81" cy="180" r="34" fill="#fff" /></> },
@@ -67,6 +68,8 @@ export function Library() {
   const show = (id: string) => { setOpen(id); setSure(false); dlg.current!.showModal(); };
   const book = useBook(open), isPdf = open.startsWith('pdf-');
 
+  const mark = (id: string, hard: boolean) => app.set({ hardIds: [...app.settings.hardIds.filter((x) => x !== id), ...(hard ? [id] : [])] });
+
   const take = async (f: File) => {
     setProblem(''); setBusy('Opening your PDF');
     try {
@@ -74,6 +77,7 @@ export function Library() {
       const { meta, paras } = await readPdf(f, (n, of) => setBusy(`Reading page ${n} of ${of}`));
       await app.store.addDoc(meta, paras);
       await app.reload();
+      if (!app.docs.some((d) => d.id === meta.id) && looksHard(paras.join(' ').split(/\s+/))) mark(meta.id, true);
       show(meta.id);
     } catch (e) { setProblem(e instanceof Error ? e.message : 'That PDF couldn’t be added.'); }
     setBusy('');
@@ -93,13 +97,15 @@ export function Library() {
       <dialog ref={dlg} aria-labelledby="book-title" onClick={(e) => { if (e.target === dlg.current) dlg.current!.close(); }}>
         <div className="col">
           <h2 id="book-title">{book.title}</h2>
-          <p>{book.author}, {book.words.toLocaleString()} words. About {Math.max(1, Math.round((book.words * (1 - (book.done ? 0 : book.share))) / app.settings.pace))} minutes {book.word && !book.done ? 'left' : 'to read'} at your pace.</p>
+          <p>{book.author}, {book.words.toLocaleString()} words. About {Math.max(1, Math.round((book.words * (1 - (book.done ? 0 : book.share))) / paceFor(app.settings, open)))} minutes {book.word && !book.done ? 'left' : 'to read'} at {paceFor(app.settings, open)} words a minute.</p>
+          <Pick name="This text is" value={isHard(app.settings, open) ? 1 : 0} options={[[0, 'Easy to follow'], [1, 'Harder']]} onPick={(v) => mark(open, v === 1)} />
           <button type="button" className="go" onClick={() => use('laps')}>Start a timed session</button>
           <button type="button" className="quiet" onClick={() => use('read')}>Just read</button>
           {isPdf && <button type="button" className="quiet warn" onClick={async () => {
             if (!sure) return setSure(true);
             dlg.current!.close();
             await app.store.removeDoc(open);
+            mark(open, false);
             if (app.settings.bookId === open) app.set({ bookId: 'alice' });
             await app.reload();
           }}>{sure ? 'Tap again to remove it' : 'Remove from library'}</button>}

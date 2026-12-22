@@ -8,7 +8,7 @@ import type { Session, Settings } from '../core/training';
 import { smooth } from '../lib/device';
 import type { DocMeta, Place, Store } from '../store/store';
 
-export const ROUTES = ['home', 'idea', 'laps', 'read', 'library', 'progress', 'settings', 'speed', 'goal'] as const;
+export const ROUTES = ['home', 'idea', 'laps', 'read', 'library', 'progress', 'settings', 'speed', 'goal', 'why'] as const;
 export type Route = (typeof ROUTES)[number];
 // An address is a screen, or a screen and an idea: #idea/gps
 const here = (): { route: Route; param: string } => { const [h, param = ''] = location.hash.slice(1).split('/'); return ROUTES.includes(h as Route) ? { route: h as Route, param } : { route: 'home', param: '' }; };
@@ -88,7 +88,7 @@ export function useDoc(id: string): { doc: Doc | null; failed: boolean } {
     let live = true;
     const inc = INCLUDED.find((b) => b.id === id);
     (inc ? inc.load().then((m) => m.default) : store.text(id))
-      .then((t) => { if (live) setGot({ id, doc: t?.length ? parse(t) : null }); })
+      .then((t) => { if (live) setGot({ id, doc: t?.length ? parse(t, !!inc) : null }); })
       .catch(() => { if (live) setGot({ id, doc: null }); });
     return () => { live = false; };
   }, [id, store]);

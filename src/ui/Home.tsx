@@ -17,17 +17,18 @@ export function Home() {
   const minutes = next ? Math.max(1, Math.round(next.paras.join(' ').split(/\s+/).length / settings.pace)) + 1 : 0;
   const { pace, goal } = settings;
   const fresh = !settings.ready && !settings.series && !sessions.length;
+  const midway = book.word > 0 && !book.done;
   const newGoal = (!goal || (pace >= goal && pace < MAX_PACE)) && <button type="button" className="quiet" onClick={() => go('goal')}>{goal ? 'Set a new goal' : 'Set a speed goal'}</button>;
-  const readBook = <button type="button" className="quiet" onClick={() => go(book.word && !book.done ? 'laps' : 'library')}>{book.word && !book.done ? `Carry on with ${book.title}` : 'Read a book or a PDF'}</button>;
+  const readBook = <button type="button" className="quiet" onClick={() => go(midway ? 'laps' : 'library')}>{midway ? `Carry on with ${book.title}` : 'Read a book or a PDF'}</button>;
   return (
     <main className="home">
       <div className="view"><Scene share={goal ? goalShare(settings) : undefined} /></div>
       <div className="words"><div className="col">
         {fresh ? <>
-          <h1>How fast do you read?</h1>
-          <p>Read one short page to find out. Then train your eyes to go faster.</p>
-          <button type="button" className="go" onClick={() => go('speed')}>Find my speed</button>
-          <button type="button" className="quiet" onClick={() => { set({ ready: true }); go('goal'); }}>Skip, start at {pace}</button>
+          <h1>What slows you down?</h1>
+          <p>There’s a voice in your head as you read this. See what it does.</p>
+          <button type="button" className="go" onClick={() => go('why')}>Show me</button>
+          <button type="button" className="quiet" onClick={() => go('speed')}>Just find my speed</button>
         </> : !settings.series ? <>
           <h1>Pick your first read</h1>
           <p>Short tech reads to train on, about four minutes each.</p>
@@ -49,7 +50,7 @@ export function Home() {
           <h1 className="hook">{next.title}</h1>
           <p>{partway ? 'You’re partway through this one.' : `About ${minutes} minutes.${run}`}</p>
           <button type="button" className="go" onClick={() => go('idea', next.id)}>{partway ? 'Carry on' : 'Start reading'}</button>
-          {newGoal}
+          {newGoal || (midway && readBook)}
         </>}
         <nav aria-label="Main">
           <button type="button" onClick={() => go('library')}><Icon d="M4 5h5a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-5a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h5z" />Library</button>

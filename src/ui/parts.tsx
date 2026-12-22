@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { clampGoal, clampPace } from '../core/training';
+import { clampGoal, paceFor, withPace } from '../core/training';
 import type { Ask } from '../ideas';
 import { useApp, goHome } from './app';
 
@@ -12,9 +12,18 @@ export function Stepper({ value, unit, less, more, onLess, onMore }: { value: Re
     </div>
   );
 }
-export function PaceStepper() {
-  const { settings, set } = useApp();
-  return <Stepper value={settings.pace} unit="words per minute" less="Slower" more="Faster" onLess={() => set({ pace: clampPace(settings.pace - 10) })} onMore={() => set({ pace: clampPace(settings.pace + 10) })} />;
+export function Pick<T extends string | number>({ name, value, options, onPick }: { name: string; value: T; options: [T, string][]; onPick: (v: T) => void }) {
+  return (
+    <fieldset><legend>{name}</legend><div className="pick">{options.map(([v, label]) => (
+      <label key={v}><input type="radio" name={name} checked={v === value} onChange={() => onPick(v)} /><span>{label}</span></label>
+    ))}</div></fieldset>
+  );
+}
+
+/** Changes the pace of one text: the main pace, or the one for harder texts. */
+export function PaceStepper({ id }: { id?: string }) {
+  const { settings, set } = useApp(), pace = paceFor(settings, id);
+  return <Stepper value={pace} unit="words per minute" less="Slower" more="Faster" onLess={() => set(withPace(settings, id, pace - 10))} onMore={() => set(withPace(settings, id, pace + 10))} />;
 }
 
 export const GoalStepper = ({ goal, pace, onGoal }: { goal: number; pace: number; onGoal: (goal: number) => void }) => (

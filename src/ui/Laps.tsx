@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { questionFor, type Question } from '../books';
 import { slice, type Doc } from '../core/text';
-import { LAPS, dayOf, lapMs, lapPace, nextPace, streak, toGoal, wpm, type Session, type Understood } from '../core/training';
+import { LAPS, dayOf, isHard, lapMs, lapPace, nextPace, paceFor, streak, toGoal, withPace, wpm, type Session, type Understood } from '../core/training';
 import { newId, smooth } from '../lib/device';
 import { goHome, useApp, useBook, useDoc } from './app';
 import type { Phrase } from './Paced';
@@ -23,6 +23,7 @@ export const Missing = () => (
 function Run({ doc, book }: { doc: Doc; book: ReturnType<typeof useBook> }) {
   const app = useApp();
   const { settings } = app;
+  const pace = paceFor(settings, book.id), hard = isHard(settings, book.id);
   const [first] = useState(() => (book.word >= doc.total - 1 ? 0 : book.word));
   const [plan] = useState({ minutes: settings.minutes });
   const [phase, setPhase] = useState<'intro' | 'read' | 'check' | 'result'>('intro');
@@ -43,7 +44,7 @@ function Run({ doc, book }: { doc: Doc; book: ReturnType<typeof useBook> }) {
 
   const record = (check: Session['check'], understood: Understood, questionId?: string): Session => {
     const l = log.current;
-    return { id: l.id, at: l.began.toISOString(), day: dayOf(l.began), mode: 'laps', bookId: book.id, title: book.title, words: l.words, ms: Math.round(l.ms), pace: settings.pace, top: l.top, check, understood, questionId };
+    return { id: l.id, at: l.began.toISOString(), day: dayOf(l.began), mode: 'laps', bookId: book.id, title: book.title, words: l.words, ms: Math.round(l.ms), pace, top: l.top, check, understood, questionId, ...(hard && { hard }) };
   };
   // Leaving early, or the phone closing the app, still counts what was read.
   const place = () => {
@@ -69,7 +70,7 @@ function Run({ doc, book }: { doc: Doc; book: ReturnType<typeof useBook> }) {
   const onPhrase = (p: Phrase) => {
     const l = log.current;
     l.words += p.words; l.ms += p.ms; l.lap += p.ms; l.cursor = p.end;
-    l.top = Math.max(l.top, lapPace(settings.pace, lap));
+    l.top = Math.max(l.top, lapPace(pace, lap));
     if (Date.now() - l.placed > 5000) place();
     if (!p.endsSentence || l.lap < lapMs(plan.minutes, lap) || p.end >= doc.total) return false;
     if (lap === LAPS.length - 1) { finish(); return true; }
@@ -80,10 +81,10 @@ function Run({ doc, book }: { doc: Doc; book: ReturnType<typeof useBook> }) {
   };
   const answer = (understood: Understood) => {
     const s = record(quiz ? 'question' : 'recall', understood, quiz?.id);
-    const next = nextPace(settings.pace, understood, app.sessions.filter((x) => x.id !== s.id));
+    const next = nextPace(pace, understood, app.sessions.filter((x) => x.id !== s.id), hard);
     app.saveSession(s);
-    app.set({ pace: next });
-    smooth(() => { setSaved({ session: s, before: settings.pace, next }); setPhase('result'); });
+    app.set(withPace(settings, book.id, next));
+    smooth(() => { setSaved({ session: s, before: pace, next }); setPhase('result'); });
   };
 
   if (phase === 'intro') return (
@@ -97,9 +98,9 @@ function Run({ doc, book }: { doc: Doc; book: ReturnType<typeof useBook> }) {
   if (phase === 'read') {
     const left = Math.max(1, Math.ceil((lapMs(plan.minutes, lap) - log.current.lap) / 60000));
     return (
-      <Stage key={lap} doc={doc} start={at} pace={lapPace(settings.pace, lap)} playing={playing} setPlaying={(p) => { if (!p) place(); setPlaying(p); }} onPhrase={onPhrase} onEnd={finish}>
+      <Stage key={lap} doc={doc} id={book.id} start={at} pace={lapPace(pace, lap)} playing={playing} setPlaying={(p) => { if (!p) place(); setPlaying(p); }} onPhrase={onPhrase} onEnd={finish}>
         <p className="note">{LAPS[lap].name}, about {left} {left === 1 ? 'minute' : 'minutes'} left</p>
-        <PaceStepper />
+        <PaceStepper id={book.id} />
         <button type="button" className="go" onClick={() => setPlaying(true)}>Keep reading</button>
         <button type="button" className="quiet" onClick={finish}>End session</button>
       </Stage>
@@ -114,9 +115,9 @@ function Run({ doc, book }: { doc: Doc; book: ReturnType<typeof useBook> }) {
   return (
     <div className="center in"><div className="col mid">
       <div className="huge">{next}</div>
-      <p className="unit">words per minute next time</p>
+      <p className="unit">{hard ? 'words per minute for harder reading' : 'words per minute next time'}</p>
       <h2>{s.understood === 'yes' ? 'You followed it' : s.understood === 'no' ? 'That one slipped past' : 'Good, steady reading'}</h2>
-      <p>{next > before ? `Up from ${before}, because you kept hold of the meaning.${toGoal(next, settings.goal)}` : next < before ? `Down from ${before}, so the meaning can catch up.` : 'Your pace stays the same until it feels clear.'}</p>
+      <p>{next > before ? `Up from ${before}, because you kept hold of the meaning.${hard ? '' : toGoal(next, settings.goal)}` : next < before ? `Down from ${before}, so the meaning can catch up.` : 'Your pace stays the same until it feels clear.'}</p>
       <p>You read {s.words.toLocaleString()} words at {wpm(s.words, s.ms)} a minute{days > 1 ? `, ${days} days in a row.` : '.'}</p>
       <button type="button" className="go" onClick={goHome}>Done for today</button>
       <button type="button" className="quiet" onClick={() => { location.replace('#progress'); }}>See my progress</button>

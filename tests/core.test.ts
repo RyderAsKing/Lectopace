@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
-import { chunk, chapters, find, pace, pageEnd, parse, sentenceStart, slice } from '../src/core/text';
-import { DEFAULTS, addDays, clampGoal, clampPace, goalShare, lapMs, nextPace, startAt, streak, suggestGoal, toGoal, totals, type Session } from '../src/core/training';
+import { chunk, chapters, find, pace, pageEnd, parse, sentenceStart, slice, undash } from '../src/core/text';
+import { DEFAULTS, looksHard, paceFor, withPace, addDays, clampGoal, clampPace, goalShare, lapMs, isStretch, nextPace, startAt, streak, suggestGoal, toGoal, totals, type Session } from '../src/core/training';
 import { toParagraphs, type Line } from '../src/core/pdf-text';
 import { INCLUDED, PASSAGES, QUESTIONS, questionFor } from '../src/books';
 
@@ -118,10 +118,24 @@ it('pages end at a sentence, or at least at a pause', () => {
 
 describe('speed goal', () => {
   const at = (pace: number, goal: number | null, from = 200) => goalShare({ ...DEFAULTS, pace, goal, from });
-  it('suggests 500, or a step further for fast readers', () => { expect(suggestGoal(220)).toBe(500); expect(suggestGoal(480)).toBe(575); expect(suggestGoal(700)).toBe(700); });
+  it('suggests a quarter to a half faster', () => { for (let p = 100; p <= 465; p += 5) { const up = suggestGoal(p) / p; expect(up).toBeGreaterThanOrEqual(1.25); expect(up).toBeLessThanOrEqual(1.5); } expect(suggestGoal(240)).toBe(325); expect(suggestGoal(700)).toBe(700); });
   it('stays above the current pace and within reach', () => { expect(clampGoal(100, 260)).toBe(275); expect(clampGoal(250, 250)).toBe(275); expect(clampGoal(999, 260)).toBe(700); expect(clampGoal(500, 695)).toBe(700); });
   it('measures the way from where it began', () => { expect(at(350, 500)).toBe(0.5); expect(at(180, 500)).toBe(0); expect(at(510, 500)).toBe(1); expect(at(300, null)).toBe(0); expect(at(700, 700, 700)).toBe(1); });
   it('never passes the whole way, even with odd saved values', () => { expect(at(200, 225, 260)).toBeLessThanOrEqual(1); expect(at(300, 500, 600)).toBeLessThanOrEqual(1); });
   it('starts from the first measured speed', () => { expect(startAt(352, 500)).toEqual({ ready: true, pace: 350, from: 350, goal: 500 }); expect(startAt(520, 500).goal).toBe(null); });
   it('says when it is reached', () => { expect(toGoal(490, 500)).toContain('Your goal is 500'); expect(toGoal(500, 500)).toContain('reached'); expect(toGoal(300, null)).toBe(''); });
+});
+
+describe('harder texts', () => {
+  const s = { ...DEFAULTS, pace: 300, hardIds: ['pdf-1'] };
+  it('have their own pace, which starts lower', () => { expect([paceFor(s, 'pdf-1'), paceFor(s, 'alice'), paceFor(s)]).toEqual([240, 300, 300]); });
+  it('move without touching the main pace', () => { expect(withPace(s, 'pdf-1', 250)).toEqual({ hard: 250 }); expect(withPace(s, 'alice', 310)).toEqual({ pace: 310 }); });
+  it('ease off only after two misses of the same kind', () => { const miss = S({ understood: 'no' }); expect(nextPace(240, 'no', [miss], true)).toBe(240); expect(nextPace(240, 'no', [{ ...miss, hard: true }], true)).toBe(230); expect(nextPace(300, 'no', [{ ...miss, hard: true }])).toBe(300); });
+  it('are guessed from long words', () => { expect(looksHard('The cat sat on the mat and then went home'.split(' '))).toBe(false); expect(looksHard('Phonological representations facilitate comprehension throughout sentence integration'.split(' '))).toBe(true); for (const b of INCLUDED) expect(looksHard(load(b.id).paras.flatMap((p) => p.words))).toBe(false); });
+  it('says when a goal is a stretch', () => { expect(isStretch(500, 240)).toBe(true); expect(isStretch(325, 240)).toBe(false); });
+});
+
+describe('long dashes', () => {
+  it('are gone from every book, with every word offset unchanged', () => { for (const b of INCLUDED) { const raw = JSON.parse(fs.readFileSync(`src/books/${b.id}.json`, 'utf8')), old = parse(raw), now = parse(raw, true); expect(now.paras.map((p) => p.start)).toEqual(old.paras.map((p) => p.start)); expect(now.total).toBe(old.total); expect(now.paras.flatMap((p) => p.words).join(' ')).not.toMatch(/—|……|…\.|,,/); for (const q of QUESTIONS[b.id] ?? []) expect(find(now, q.after)).toBe(find(old, q.after)); } });
+  it('become natural punctuation', () => { expect(['pen—and', 'think—”', '“—or', 'it!—That', 'again:—', '——', '18—.', 'there”—he'].map(undash)).toEqual(['pen, and', 'think…”', '“…or', 'it! That', 'again:', '…', '18…', 'there” he']); });
 });

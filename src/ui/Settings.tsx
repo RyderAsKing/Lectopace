@@ -4,15 +4,7 @@ import { saveFile } from '../lib/device';
 import { allowReminders, canRemind } from '../lib/remind';
 import { readBackup } from '../store/store';
 import { go, useApp } from './app';
-import { Page, PaceStepper, Stepper } from './parts';
-
-function Pick<T extends string | number>({ name, value, options, onPick }: { name: string; value: T; options: [T, string][]; onPick: (v: T) => void }) {
-  return (
-    <fieldset><legend>{name}</legend><div className="pick">{options.map(([v, label]) => (
-      <label key={v}><input type="radio" name={name} checked={v === value} onChange={() => onPick(v)} /><span>{label}</span></label>
-    ))}</div></fieldset>
-  );
-}
+import { Page, PaceStepper, Pick, Stepper } from './parts';
 
 export function Settings() {
   const app = useApp(), { settings: s, set } = app;
@@ -28,6 +20,7 @@ export function Settings() {
         <PaceStepper />
         <button type="button" className="quiet" onClick={() => go('goal')}>{s.goal ? `Change my goal of ${s.goal}` : 'Set a speed goal'}</button>
         <button type="button" className="quiet" onClick={() => go('speed')}>Check my natural speed</button>
+        <button type="button" className="quiet" onClick={() => go('why')}>What slows reading down?</button>
       </fieldset>
       <Pick<S['minutes']> name="Book sessions" value={s.minutes} options={[[5, '5 minutes'], [10, '10 minutes']]} onPick={(minutes) => set({ minutes })} />
       <fieldset><legend>Highlight</legend><Stepper value={s.size} unit={s.size === 1 ? 'word at a time' : 'words at a time'} less="Fewer words" more="More words" onLess={() => set({ size: Math.max(1, s.size - 1) })} onMore={() => set({ size: Math.min(6, s.size + 1) })} /></fieldset>

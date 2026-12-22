@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { chapters, type Doc } from '../core/text';
-import { dayOf, wpm } from '../core/training';
+import { dayOf, paceFor, wpm } from '../core/training';
 import { newId, smooth } from '../lib/device';
 import { goHome, useApp, useBook, useDoc } from './app';
 import { Missing } from './Laps';
@@ -51,13 +51,13 @@ function Open({ doc, book }: { doc: Doc; book: ReturnType<typeof useBook> }) {
     </div></div>
   );
   return (
-    <Stage doc={doc} start={first} pace={app.settings.pace} playing={playing} setPlaying={(p) => { if (!p) keep(); setList(false); setPlaying(p); }} handle={pages}
+    <Stage doc={doc} id={book.id} start={first} pace={paceFor(app.settings, book.id)} playing={playing} setPlaying={(p) => { if (!p) keep(); setList(false); setPlaying(p); }} handle={pages}
       onPhrase={onPhrase} onMove={(w) => { log.current.cursor = w; log.current.moved = true; keep(); }} onEnd={() => { keep(); setPlaying(false); smooth(() => setEnded(true)); }}>
       {list ? <>
         <ol className="toc">{toc.map((c) => <li key={c.start}><button type="button" onClick={() => { pages.current?.jump(c.start); setList(false); }}>{c.title}</button></li>)}</ol>
         <button type="button" className="quiet" onClick={() => setList(false)}>Close chapters</button>
       </> : <>
-        <PaceStepper />
+        <PaceStepper id={book.id} />
         <div className="row">
           <button type="button" className="round" aria-label="Back a page" onClick={() => pages.current?.turn(-1)}><Icon d="M15 5l-7 7 7 7" /></button>
           <button type="button" className="go" onClick={() => setPlaying(true)}>{log.current.moved ? 'Keep reading' : 'Start reading'}</button>

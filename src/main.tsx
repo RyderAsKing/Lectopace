@@ -16,8 +16,9 @@ import { Progress } from './ui/Progress';
 import { Reader } from './ui/Reader';
 import { Settings } from './ui/Settings';
 import { Speed } from './ui/Speed';
+import { Why } from './ui/Why';
 
-const SCREENS: Record<Route, ComponentType<{ param: string }>> = { home: Home, idea: Idea, laps: Laps, read: Reader, library: Library, progress: Progress, settings: Settings, speed: Speed, goal: Goal };
+const SCREENS: Record<Route, ComponentType<{ param: string }>> = { home: Home, idea: Idea, laps: Laps, read: Reader, library: Library, progress: Progress, settings: Settings, speed: Speed, goal: Goal, why: Why };
 
 function Shell() {
   const { settings, known, error } = useApp();

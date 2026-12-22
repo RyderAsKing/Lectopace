@@ -86,6 +86,6 @@ describe('keeping it', () => {
     await b.clear(); expect(await b.ideas()).toEqual({});
   });
   it('prefers the further, then the newer record', () => { const x = { ...begun('gps'), at: '2026-01-02T00:00:00Z' }, y = { ...done('gps', '2026-01-01'), at: '2026-01-01T00:00:00Z' }; expect(further(x, y)).toBe(y); expect(further(y, x)).toBe(y); });
-  it('keeps a speed goal, and settings from before goals existed', () => { expect(cleanSettings({ goal: 500, from: 205 })).toMatchObject({ goal: 500, from: 205 }); expect(cleanSettings({ pace: 260 })).toMatchObject({ pace: 260, goal: null }); expect(cleanSettings({ goal: 9999 }).goal).toBe(700); expect(cleanSettings({ goal: 'x' }).goal).toBe(null); });
+  it('keeps a speed goal, and settings from before goals existed', () => { expect(cleanSettings({ goal: 500, from: 205 })).toMatchObject({ goal: 500, from: 205 }); expect(cleanSettings({ pace: 260 })).toMatchObject({ pace: 260, goal: null, hard: null, hardIds: [] }); expect(cleanSettings({ hard: 203, hardIds: ['pdf-a', 4] })).toMatchObject({ hard: 205, hardIds: ['pdf-a'] }); expect(cleanSettings({ goal: 9999 }).goal).toBe(700); expect(cleanSettings({ goal: 'x' }).goal).toBe(null); });
   it('keeps the new settings and drops bad ones', () => { expect(cleanSettings({ series: 'phone', remind: '07:45' })).toMatchObject({ series: 'phone', remind: '07:45' }); expect(cleanSettings({ series: 'x', remind: '25:00' })).toMatchObject({ series: null, remind: null }); });
 });

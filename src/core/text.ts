@@ -9,11 +9,19 @@ export interface Doc {
 
 export interface Chunk { text: string; start: number; n: number; endsSentence: boolean; ms: number }
 
-export function parse(paras: Paras): Doc {
+/** The included books use long dashes. Each is shown as a comma, a pause or nothing, inside the same word, so saved places still fit. */
+export const undash = (w: string) => w
+  .replace(/^([“‘(]*)—+(?=[^—])/, '$1…')
+  .replace(/([.!?,;:”)])—+(?=[^\s”’)!?.,;:])/g, '$1 ')
+  .replace(/([,;:])—+$/, '$1')
+  .replace(/—+\.?(?=[”’)!?,;:]|$)/g, '…')
+  .replace(/—+/g, ', ');
+
+export function parse(paras: Paras, tidy = false): Doc {
   let start = 0;
   const out = paras.flatMap((p) => {
     const heading = p.startsWith('# ');
-    const words = (heading ? p.slice(2) : p).split(/\s+/).filter(Boolean);
+    const words = (heading ? p.slice(2) : p).split(/\s+/).filter(Boolean).map((w) => (tidy ? undash(w) : w));
     if (!words.length) return [];
     const item = { words, heading, start };
     start += words.length;
@@ -102,7 +110,9 @@ export function find(doc: Doc, phrase: string): number {
   for (const p of doc.paras) {
     const t = p.words.join(' ');
     const at = t.indexOf(phrase);
-    if (at >= 0) return p.start + t.slice(0, at + phrase.length).split(' ').length;
+    if (at < 0) continue;
+    let end = -1;
+    return p.start + p.words.findIndex((w) => (end += w.length + 1) >= at + phrase.length) + 1;
   }
   return -1;
 }

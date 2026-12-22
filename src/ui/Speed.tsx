@@ -23,7 +23,8 @@ export function Speed() {
       <h1>{phase === 'ready' ? 'Find your natural speed' : 'Let’s try that again'}</h1>
       <p>{phase === 'ready' ? 'Read one short page the way you normally would. Tap the button at the bottom when you reach the end.' : 'That timing didn’t look like one calm read-through, so it wasn’t counted.'}</p>
       <button type="button" className="go" onClick={() => { t.current.from = performance.now(); to('read'); }}>Show me the page</button>
-      <button type="button" className="quiet" onClick={goHome}>Not now</button>
+      {app.settings.ready ? <button type="button" className="quiet" onClick={goHome}>Not now</button>
+        : <button type="button" className="quiet" onClick={() => { app.set({ ready: true }); location.replace('#goal'); }}>Skip, start at {app.settings.pace}</button>}
     </div></div>
   );
   if (phase === 'read') return (
@@ -49,7 +50,7 @@ export function Speed() {
       <div className="huge">{speed}</div>
       <p className="unit">words per minute, naturally</p>
       <h2>{right ? 'And you took it in' : 'A little quick to take it all in'}</h2>
-      <p>Your reads run at {app.settings.pace}. That goes up as you show you’ve understood them.</p>
+      <p>Most people read at 175 to 300. Your training pace is {app.settings.pace}, and it goes up as you understand more.</p>
       {app.settings.goal ? <button type="button" className="go" onClick={goHome}>Back home</button>
         : <button type="button" className="go" onClick={() => location.replace('#goal')}>Set my goal</button>}
     </div></div>

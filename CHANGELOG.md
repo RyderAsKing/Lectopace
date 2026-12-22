@@ -4,6 +4,12 @@ Versions follow [Semantic Versioning](https://semver.org): the first number chan
 
 ## Unreleased
 
+- A short introduction to the voice in your head: what subvocalization is, what really slows reading down, and how training helps. You can open it again from Settings.
+- Suggested goals are now about a third above your own speed, instead of 500 for most people. Goals you have already set stay as they are.
+- Mark a book or PDF as harder and it gets its own, slower pace. PDFs with a lot of long words are marked for you, and you can change it.
+- Long dashes in the included books are now commas or pauses. Your saved places don't move.
+- A book you're partway through is offered on the home screen once you have a goal.
+
 ## 1.2.0 - 2026-12-22
 
 - Lectopace now starts with your reading speed. Read one short page to find it, or skip and start at 220 words a minute.

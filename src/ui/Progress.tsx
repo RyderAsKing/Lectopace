@@ -1,5 +1,5 @@
 import { isDone } from '../core/ideas';
-import { counts, dayOf, goalShare, streak, totals } from '../core/training';
+import { counts, dayOf, goalShare, paceFor, streak, totals } from '../core/training';
 import { go, useApp } from './app';
 import { Page } from './parts';
 
@@ -8,7 +8,7 @@ const date = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(iso).toLoc
 export function Progress() {
   const { sessions, known, settings } = useApp();
   const { pace, goal, from } = settings;
-  const laps = sessions.filter((s) => s.mode !== 'free' && counts(s));
+  const laps = sessions.filter((s) => s.mode !== 'free' && !s.hard && counts(s));
   const bars = laps.slice(-7), t = totals(sessions), days = streak(sessions, dayOf(new Date()));
   const top = Math.max(1, ...bars.map((s) => s.pace)) * 1.08;
   const nat = t.natural, last = nat.at(-1);
@@ -36,7 +36,8 @@ export function Progress() {
         <div><dt>Days in a row</dt><dd>{days}</dd></div>
         <div><dt>Minutes read</dt><dd>{t.minutes.toLocaleString()}</dd></div>
         <div><dt>Words read</dt><dd>{t.words.toLocaleString()}</dd></div>
-        <div><dt>Questions right</dt><dd>{t.asked ? `${t.right} of ${t.asked}` : '–'}</dd></div>
+        <div><dt>Questions right</dt><dd>{t.asked ? `${t.right} of ${t.asked}` : 'None yet'}</dd></div>
+        {settings.hardIds.length > 0 && <div><dt>Harder reading</dt><dd>{paceFor(settings, settings.hardIds[0])}</dd></div>}
       </dl>
       <section className="natural">
         <h2>Natural speed</h2>

@@ -1,14 +1,14 @@
 import { useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import type { Doc } from '../core/text';
 import { useAwake, useHidden } from '../lib/device';
-import { clampPace } from '../core/training';
+import { paceFor, withPace } from '../core/training';
 import { useApp } from './app';
 import { Paced, type PacedHandle, type Phrase } from './Paced';
 
-interface Props { doc: Doc; start: number; pace: number; playing: boolean; setPlaying(p: boolean): void; onPhrase(p: Phrase): boolean | void; onMove?(w: number): void; onEnd(): void; handle?: Ref<PacedHandle>; children: ReactNode }
+interface Props { doc: Doc; id?: string; start: number; pace: number; playing: boolean; setPlaying(p: boolean): void; onPhrase(p: Phrase): boolean | void; onMove?(w: number): void; onEnd(): void; handle?: Ref<PacedHandle>; children: ReactNode }
 
 /** Reading itself: only the words. A tap pauses and brings up the controls. */
-export function Stage({ doc, start, pace, playing, setPlaying, onPhrase, onMove, onEnd, handle, children }: Props) {
+export function Stage({ doc, id, start, pace, playing, setPlaying, onPhrase, onMove, onEnd, handle, children }: Props) {
   const { settings, set } = useApp();
   const sheet = useRef<HTMLDivElement>(null), tap = useRef<HTMLButtonElement>(null), own = useRef<PacedHandle>(null);
   const [covered, setCovered] = useState(0);
@@ -19,7 +19,7 @@ export function Stage({ doc, start, pace, playing, setPlaying, onPhrase, onMove,
   return (
     <div className="stage in" onKeyDown={(e) => {
       const by = { ArrowUp: 10, ArrowDown: -10 }[e.key];
-      if (by) { e.preventDefault(); set({ pace: clampPace(settings.pace + by) }); }
+      if (by) { e.preventDefault(); set(withPace(settings, id, paceFor(settings, id) + by)); }
       if (e.key === 'Escape') setPlaying(false);
     }}>
       <Paced ref={handle ?? own} doc={doc} start={start} pace={pace} size={settings.size} type={settings.type} playing={playing} covered={covered} onPhrase={onPhrase} onMove={onMove} onEnd={onEnd} />
