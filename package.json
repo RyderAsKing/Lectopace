@@ -1,0 +1,45 @@
+{
+  "name": "lectopace",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "phone": "npm run build && cap sync",
+    "check-version": "node scripts/version.mjs --check",
+    "preversion": "npm test && npm run build",
+    "version": "node scripts/version.mjs && git add CHANGELOG.md android/app/build.gradle ios/App/App.xcodeproj/project.pbxproj"
+  },
+  "dependencies": {
+    "@capacitor-community/keep-awake": "^9.0.0",
+    "@capacitor-community/sqlite": "^9.0.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/share": "^9.0.3",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

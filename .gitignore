@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+.claude/
+*.apk
+*.aab
+
+# Signing keys and local settings never belong in the repo
+*.jks
+*.keystore
+*.p12
+.env*
+local.properties
