@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.webp"><img src="docs/hero-light.webp" alt="Lectopace. Train your eyes to read faster. Work up to 500 words a minute, and keep what you read."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.webp"><img src="docs/hero-light.webp" alt="Lectopace. Train your eyes to read faster, and keep what you read."></picture>
 
 <p align="center">
   <a href="https://github.com/RyderAsKing/lectopace/releases/latest"><img src="https://img.shields.io/github/v/release/RyderAsKing/lectopace?label=release&color=c23f22" alt="Latest release"></a>
@@ -12,7 +12,7 @@ Lectopace is a speed reading trainer that fits into a few minutes a day. A movin
 
 ## See the difference
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/pace-dark.webp"><img src="docs/pace-light.webp" alt="The same passage read at 200, 350 and 500 words a minute, side by side"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/pace-dark.webp"><img src="docs/pace-light.webp" alt="The same passage read at 200, 275 and 350 words a minute, side by side"></picture>
 
 The same passage in the real app, at real speed. The app finds your speed first, then you pick a goal and work up to it.
 
@@ -32,7 +32,7 @@ The same passage in the real app, at real speed. The app finds your speed first,
   <tr>
     <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/explain-dark.webp"><img src="docs/explain-light.webp" alt="Typing an explanation, then comparing it with a good answer" width="100%"></picture></td>
     <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/apply-dark.webp"><img src="docs/apply-light.webp" alt="Choosing an answer and seeing why it is right" width="100%"></picture></td>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.webp"><img src="docs/progress-light.webp" alt="A goal of 500 words a minute, with pace bars rising from 220 to 260" width="100%"></picture></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.webp"><img src="docs/progress-light.webp" alt="A goal of 300 words a minute, with pace bars rising from 220 to 260" width="100%"></picture></td>
     <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/library-dark.webp"><img src="docs/library-light.webp" alt="Scrolling through reads, PDF import and books" width="100%"></picture></td>
   </tr>
   <tr>
@@ -87,4 +87,4 @@ Made with React, TypeScript and Capacitor. The [development guide](docs/developm
 
 [MIT](LICENSE). The included books are in the public domain, prepared from Project Gutenberg texts.
 
-<sub>500 words a minute is a goal to train towards, not a promised result. Previews show sample progress.</sub>
+<sub>Previews show sample progress, not a promised result.</sub>
