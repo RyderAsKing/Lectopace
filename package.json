@@ -13,7 +13,7 @@
     "test": "vitest run",
     "phone": "npm run build && cap sync",
     "check-version": "node scripts/version.mjs --check",
-    "preversion": "npm test && npm run build",
+    "preversion": "node scripts/version.mjs --ready && npm test && npm run build",
     "version": "node scripts/version.mjs && git add CHANGELOG.md android/app/build.gradle ios/App/App.xcodeproj/project.pbxproj"
   },
   "dependencies": {
