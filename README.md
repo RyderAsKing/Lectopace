@@ -1,56 +1,64 @@
-# Lectopace
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png"><img src="docs/hero-light.png" alt="Lectopace: one tech idea a day, at a pace that grows with you"></picture>
 
-[![CI](https://github.com/RyderAsKing/lectopace/actions/workflows/ci.yml/badge.svg)](https://github.com/RyderAsKing/lectopace/actions/workflows/ci.yml)
+<p align="center">
+  <a href="https://github.com/RyderAsKing/lectopace/releases/latest"><img src="https://img.shields.io/github/v/release/RyderAsKing/lectopace?label=release&color=c23f22" alt="Latest release"></a>
+  <a href="https://github.com/RyderAsKing/lectopace/actions/workflows/ci.yml"><img src="https://github.com/RyderAsKing/lectopace/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+</p>
 
-One tech idea a day, read at a pace that grows with your understanding. Import a PDF or pick a classic when you want something longer.
+<h3 align="center"><a href="https://github.com/RyderAsKing/lectopace/releases/latest">Download for Android</a></h3>
 
-React and Capacitor, for the web, Android and iPhone. There is no backend or account: everything is stored on your device.
+Lectopace teaches you how everyday technology works, about four minutes at a time, and trains you to read faster without losing the meaning.
 
-## Get it
+How does your phone know where it is? Why do chatbots make things up? Each read answers one question and ends on the next.
 
-Each [release](https://github.com/RyderAsKing/lectopace/releases) has a web build to unzip onto any static host. When a release includes an `.apk`, that is the Android app.
+## Read with a guide
 
-## Work on it
+<img src="docs/reading.gif" align="right" width="300" alt="A highlight moving through a paragraph, a few words at a time">
 
-You need Node 24. Run `npm ci` once, then:
+A soft highlight moves through the page a few words at a time. The whole paragraph stays in view, so you always have the context.
 
-| Command | What it does |
+Nothing else is on screen while you read: no timers, no scores.
+
+**The pace follows your understanding.** It rises when you get the idea and eases off when you don't.
+
+<br clear="right">
+
+## Then make it stick
+
+| Say it yourself | Use the idea | See it add up | Read anything |
+| :---: | :---: | :---: | :---: |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/explain-dark.png"><img src="docs/explain-light.png" alt="Explaining an idea in your own words" width="190"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/apply-dark.png"><img src="docs/apply-light.png" alt="A question that applies the idea to a new situation" width="190"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.png"><img src="docs/progress-light.png" alt="Reading pace, days in a row and ideas understood" width="190"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/library-dark.png"><img src="docs/library-light.png" alt="Idea series, PDF import and included books" width="190"></picture> |
+| Explain it in a sentence, then compare. | Answer a question the text didn't. | Pace, streak and ideas understood. | Import a PDF or pick a classic. |
+
+- **14 ideas in two series:** *Inside your phone* and *Inside a chatbot*.
+- **Quick reviews:** an idea comes back three days later, and again if you miss it.
+- **A daily reminder** on phones, at a time you choose. It's off until you turn it on.
+- **Four classics included:** *Alice in Wonderland*, *The Time Machine*, *Jekyll and Hyde* and *Sherlock Holmes*.
+- **Light and dark**, with adjustable text size.
+
+## Yours alone
+
+There is no account, no server and no tracking. Your reading, PDFs and progress stay on your device, and you can save a backup file whenever you like.
+
+## Get Lectopace
+
+| On | How |
 | --- | --- |
-| `npm run dev` | Runs the app and prints an address for this computer and for a phone on the same Wi-Fi |
-| `npm test` | Checks the reading engine, ideas and storage |
-| `npm run build` | Builds the web app into `dist/`, ready for any static host |
-| `npm run phone` | Builds, then copies the app into `android/` and `ios/` |
+| **Android** 8 or later | Download the `.apk` from the [latest release](https://github.com/RyderAsKing/lectopace/releases/latest) and open it. Android will ask you to allow installs from your browser. |
+| **Web** | Unzip the web build from the same page onto any static host. |
+| **iPhone** | [Build it yourself](docs/development.md) with Xcode for now. |
 
-**Android:** run `npm run phone`, then open the `android` folder in Android Studio. It needs Android SDK 37 and JDK 21.
+## Build it
 
-**iPhone:** run `npm run phone`, then open `ios/App/App.xcodeproj` on a Mac with Xcode.
+With Node 24:
 
-### Where things are
+```sh
+git clone https://github.com/RyderAsKing/lectopace.git
+cd lectopace
+npm ci
+npm run dev
+```
 
-- `src/core` reading and training rules, `src/store` saving (IndexedDB on the web, SQLite on phones), `src/ui` screens, `src/lib` PDF import and device features.
-- `src/ideas` holds the daily ideas, seven to a series. Each needs a question as its title, a one-sentence answer, two questions with explanations, and a closing question that the next idea answers. `npm test` checks all of this. To add a series, list it in `src/ideas/index.ts`, add its id to `series` in `src/core/training.ts` and `src/store/store.ts`, and give it a cover in `src/ui/Library.tsx`.
-- `src/lib/remind.ts` plans the daily reminder. It works only in the phone app.
-- `src/books` holds four public domain texts prepared from Project Gutenberg by `scripts/build-books.mjs`.
-- The app ID is `app.lectopace.reader`, set in `capacitor.config.ts` and both phone projects. Change it before the first store release, not after.
+Made with React, TypeScript and Capacitor. The [development guide](docs/development.md) covers the phone apps, the code and how releases work, and the [changelog](CHANGELOG.md) lists what's new.
 
-## Versions and releases
-
-Versions follow [Semantic Versioning](https://semver.org): **major** when saved data or backups stop being compatible, **minor** for features, **patch** for fixes. `package.json` holds the version, and `npm version` carries it into the Android and iPhone projects.
-
-1. Write what changed under `## Unreleased` in `CHANGELOG.md` and commit it.
-2. Run `npm version minor` (or `major`, or `patch`). It tests and builds, updates every version number, dates the changelog, commits and tags.
-3. Run `git push --follow-tags`.
-
-The tag starts the release workflow. It checks that the tag matches the version, runs the tests and all three builds, then publishes a GitHub release with that changelog section as its notes.
-
-### Android signing
-
-Android only updates an app when the new one is signed with the same key, so the release includes an `.apk` only when the repository has these secrets:
-
-| Secret | Value |
-| --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | The keystore file, base64 encoded |
-| `ANDROID_KEYSTORE_PASSWORD` | Its password, also used for the key |
-| `ANDROID_KEY_ALIAS` | The key's name in that file |
-
-Keep a copy of the keystore somewhere safe. If it is lost, nobody can update without uninstalling first.
+<sub>Screenshots show sample progress. The books are in the public domain, prepared from Project Gutenberg texts.</sub>
