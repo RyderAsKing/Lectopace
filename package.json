@@ -3,7 +3,7 @@
   "description": "Train your eyes to read faster. Work up to 500 words a minute, and keep what you read.",
   "license": "MIT",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "engines": {
     "node": ">=24"
