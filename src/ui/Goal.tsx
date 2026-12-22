@@ -14,7 +14,7 @@ export function Goal() {
       <h1>How fast do you want to read?</h1>
       <GoalStepper goal={goal} pace={pace} onGoal={setGoal} />
       <p>{reads > 0 ? `You’re at ${pace} now. Each read you understand adds ${STEP}, so this takes at least ${reads} good ${reads === 1 ? 'read' : 'reads'}.` : `You’re already at ${pace}, the fastest pace here.`}</p>
-      <button type="button" className="go" onClick={() => { set({ goal, from: open ? settings.from : pace }); goHome(); }}>{settings.goal ? 'Save my goal' : 'Start training'}</button>
+      <button type="button" className="go" onClick={() => { set({ goal, from: open ? Math.min(settings.from, pace) : pace }); goHome(); }}>{settings.goal ? 'Save my goal' : 'Start training'}</button>
       <button type="button" className="quiet" onClick={goHome}>Not now</button>
     </div></div>
   );

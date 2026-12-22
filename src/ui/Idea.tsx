@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { begun, doneToday, finished, isDone, nextIdea, reviewFor, reviewed, type Known } from '../core/ideas';
 import { parse } from '../core/text';
-import { clampPace, dayOf, nextPace, toGoal, wpm, type Session } from '../core/training';
+import { clampPace, dayOf, nextPace, startAt, toGoal, wpm, type Session } from '../core/training';
 import { ideaById, seriesOf, type Idea as IdeaText } from '../ideas';
 import { newId, smooth, useHidden } from '../lib/device';
 import { allowReminders, canRemind } from '../lib/remind';
@@ -102,7 +102,7 @@ function Run({ idea }: { idea: IdeaText }) {
             const now = new Date();
             app.saveSession({ id: newId(), at: now.toISOString(), day: dayOf(now), mode: 'natural', bookId: idea.id, title: idea.title, words: opening.end, ms: Math.round(ms), pace: v, top: v, check: 'none', understood: null });
           }
-          app.set({ ready: true, ...(ok ? { pace: clampPace(v) } : {}) });
+          app.set({ ready: true, ...(ok ? startAt(v, settings.goal) : {}) });
           app.savePlace(idea.id, opening.end);
           log.current.cursor = opening.end;
           setGauged(ok ? clampPace(v) : 0); setStart(opening.end); to('cue');

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { PASSAGES } from '../books';
 import { parse } from '../core/text';
-import { clampPace, dayOf, totals, wpm } from '../core/training';
+import { dayOf, startAt, totals, wpm } from '../core/training';
 import { newId, smooth, useHidden } from '../lib/device';
 import { goHome, useApp } from './app';
 import { Choices } from './parts';
@@ -40,8 +40,8 @@ export function Speed() {
   if (phase === 'check') return <Choices ask={passage.question.ask} options={passage.question.options} onPick={(ok) => {
     const now = new Date();
     app.saveSession({ id: newId(), at: now.toISOString(), day: dayOf(now), mode: 'natural', bookId: passage.id, title: passage.title, words, ms: Math.round(t.current.ms), pace: speed, top: speed, check: 'question', understood: ok ? 'yes' : 'no', questionId: passage.question.id });
-    // The training pace starts from here the first time. Later checks only measure.
-    if (!app.settings.ready) app.set({ pace: clampPace(ok ? speed : speed * 0.9), ready: true });
+    // Training starts from here until the first paced read. Later checks only measure.
+    if (!app.settings.ready || app.sessions.every((s) => s.mode === 'natural')) app.set(startAt(ok ? speed : speed * 0.9, app.settings.goal));
     setRight(ok); to('result');
   }} />;
   return (

@@ -21,7 +21,7 @@ export function Progress() {
       <section>
         <h2>{!goal ? `${pace} words a minute` : pace >= goal ? `You reached ${goal}` : `${pace}, on the way to ${goal}`}</h2>
         {goal && <div className="track" role="img" aria-label={`${Math.round(goalShare(settings) * 100)}% of the way`}><i style={{ width: `${Math.max(4, goalShare(settings) * 100)}%` }} /></div>}
-        {goal && pace < goal && <p>{goal - pace} words a minute to go. You started at {from}.</p>}
+        {goal && pace < goal && <p>{goal - pace} to go. You started at {from}.</p>}
         <button type="button" className="quiet left" onClick={() => go('goal')}>{!goal ? 'Set a speed goal' : pace >= goal ? 'Set a new goal' : 'Change my goal'}</button>
       </section>
       {bars.length > 0 && <figure>

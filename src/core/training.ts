@@ -38,7 +38,9 @@ const round25 = (n: number) => Math.round(n / 25) * 25;
 export const clampGoal = (n: number, pace: number) => Math.min(MAX_PACE, Math.max(Math.floor(pace / 25) * 25 + 25, round25(n)));
 export const suggestGoal = (pace: number) => clampGoal(pace < 450 ? 500 : pace + 100, pace);
 /** How far along the way to the goal, from 0 to 1. */
-export const goalShare = (s: Settings) => (!s.goal ? 0 : s.pace >= s.goal ? 1 : Math.max(0, (s.pace - s.from) / (s.goal - s.from)));
+export const goalShare = (s: Settings) => (!s.goal ? 0 : s.pace >= s.goal ? 1 : Math.min(1, Math.max(0, (s.pace - s.from) / Math.max(1, s.goal - s.from))));
+/** Settings after the first speed check: training starts there, and a goal already behind it is dropped. */
+export const startAt = (measured: number, goal: number | null) => { const pace = clampPace(measured); return { ready: true, pace, from: pace, goal: goal && goal > pace ? goal : null }; };
 export const toGoal = (pace: number, goal: number | null) => (!goal ? '' : pace >= goal ? ` That’s your goal of ${goal} reached.` : ` Your goal is ${goal}.`);
 
 export const LAPS = [
