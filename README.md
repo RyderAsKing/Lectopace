@@ -14,7 +14,7 @@ Lectopace is a speed reading trainer that fits into a few minutes a day. A movin
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/pace-dark.webp"><img src="docs/pace-light.webp" alt="The same passage read at 200, 350 and 500 words a minute, side by side"></picture>
 
-The same passage in the real app, at real speed. Start where you're comfortable and work up from there.
+The same passage in the real app, at real speed. The app finds your speed first, then you pick a goal and work up to it.
 
 - **Your eyes stay on track.** The highlight moves in short phrases, with the whole paragraph still in view.
 - **Your pace is earned.** It goes up when you understand what you read and eases off when you don't.
@@ -32,13 +32,13 @@ The same passage in the real app, at real speed. Start where you're comfortable 
   <tr>
     <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/explain-dark.webp"><img src="docs/explain-light.webp" alt="Typing an explanation, then comparing it with a good answer" width="100%"></picture></td>
     <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/apply-dark.webp"><img src="docs/apply-light.webp" alt="Choosing an answer and seeing why it is right" width="100%"></picture></td>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.webp"><img src="docs/progress-light.webp" alt="Pace bars rising from 220 to 260 words a minute" width="100%"></picture></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.webp"><img src="docs/progress-light.webp" alt="A goal of 500 words a minute, with pace bars rising from 220 to 260" width="100%"></picture></td>
     <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/library-dark.webp"><img src="docs/library-light.webp" alt="Scrolling through reads, PDF import and books" width="100%"></picture></td>
   </tr>
   <tr>
     <td align="center">Put it in your own words, then compare.</td>
     <td align="center">One question the text never answered.</td>
-    <td align="center">Your pace, streak and answers.</td>
+    <td align="center">How close you are to your goal.</td>
     <td align="center">Your PDFs, tech reads or a classic.</td>
   </tr>
 </table>
