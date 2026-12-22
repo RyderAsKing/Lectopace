@@ -4,6 +4,9 @@ Versions follow [Semantic Versioning](https://semver.org): the first number chan
 
 ## Unreleased
 
+- Lectopace is now open source under the MIT licence.
+- A clearer description in browsers and when installed from the web.
+
 ## 1.1.0 - 2026-12-22
 
 First public release.
